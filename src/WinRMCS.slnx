@@ -1,3 +1,9 @@
 <Solution>
-  <Project Path="WinRMCS.csproj" Id="50cb1157-f2fd-4973-a49a-7af0775553de" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="WinRMCS.csproj" Id="50cb1157-f2fd-4973-a49a-7af0775553de">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
 </Solution>
