@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data.Common;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -26,6 +27,11 @@ namespace WinRMCS.Config
 
                         if (option.StartsWith("-"))
                         {
+                            if (option.Equals("-v"))
+                            {
+                                return null;
+
+                            }
 
                             if (option.Equals("-i"))
                             {
@@ -86,6 +92,7 @@ namespace WinRMCS.Config
 
         public static void PrintHelp()
         {
+            string version = Assembly.GetExecutingAssembly().GetName().Version.ToString();
             Console.Write("\nWinRMCS (v1.0.2) - C# Windows Remote Management\nAuthor: Daniel Vargas\n\n");
             Console.Write("DESCRIPTION:\n\nRunning command through WINRM\n\n");
             Console.Write("\t-i: server name or ip address\n\n");

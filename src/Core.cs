@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Xml;
 using WinRMCS;
 using WinRMCS.Config;
+using WinRMCS.Models;
 
 namespace PortableWinRm
 {
@@ -183,7 +184,7 @@ namespace PortableWinRm
             await SendSoapAsync(xml);
         }
 
-        public async Task<(string StdOut, string StdErr, bool IsDone)> ReceiveOutputAsync()
+        public async Task<ReceiveResult> ReceiveOutputAsync()
         {
             EnsureCommandRunning();
             string xml = WsManXmlBuilder.BuildReceive(_config.EndpointUrl, ShellId, CommandId);
@@ -193,7 +194,7 @@ namespace PortableWinRm
             string stderr = WsManXmlBuilder.ExtractStreamText(response, "stderr");
             bool isDone = response.Contains("CommandState/Done");
 
-            return (stdout, stderr, isDone);
+            return new ReceiveResult(stdout, stderr, isDone);
         }
 
         public async Task CloseShellAsync()

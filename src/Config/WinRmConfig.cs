@@ -14,10 +14,9 @@ namespace WinRMCS.Config
         public string Username { get; set; }
         public string Password { get; set; }
         public string Command { get; set; }
-
         public bool Interactive { get; set; }
 
-
+        
         public string EndpointUrl => $"{(UseSsl ? "https" : "http")}://{Server}:{Port}/wsman";
     }
 }
