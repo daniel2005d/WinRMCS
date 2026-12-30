@@ -1,0 +1,6 @@
+bin/
+.vs/
+obj/
+Properties/
+packages.config
+*.csproj.user
